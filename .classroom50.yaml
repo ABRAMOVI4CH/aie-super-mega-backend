@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "aie-python-26-autumn"
+assignment: "lab8"
+owner:
+  username: "ABRAMOVI4CH"
+  id: 67138492
+  accepted_at: "2026-12-06T21:55:00Z"
+source:
+  owner: "aie-python-26"
+  owner_id: 328423068
+  repo: "lab8-guild-template"
+  branch: "main"
