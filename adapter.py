@@ -1,22 +1,24 @@
-"""Граница автопроверки: INTERFACE.md. Игровой код разместите в своих модулях.
+"""Интерфейс автопроверки лабораторной № 8."""
 
-GameAdapter показывает сигнатуры; класс можно заменить своим адаптером.
-"""
+from backend.application.queries import report, snapshot
+from backend.bootstrap.commands import build_game_bus
+from backend.infrastructure.memory import World
+
 
 class GameAdapter:
+    def __init__(self, world):
+        self._world = world
+        self._bus = build_game_bus(world)
+
     def execute(self, actor, command, **args):
-        """Вызвать команду, вернуть bool и записать результат в журнал."""
-        raise NotImplementedError
+        return self._bus.execute(actor, command, **args).success
 
     def view(self):
-        """Вернуть независимый снимок состояния."""
-        raise NotImplementedError
+        return snapshot(self._world)
 
     def report(self, party):
-        """Вернуть UTF-8 bytes завершённого отчёта либо None."""
-        raise NotImplementedError
+        return report(self._world, party)
 
 
 def create_game(data):
-    """Создать независимую игру из контрольных данных; вернуть объект execute/view/report."""
-    raise NotImplementedError
+    return GameAdapter(World.create(data))

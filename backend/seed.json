@@ -1,0 +1,13 @@
+{
+  "players": {
+    "lina": {"name": "Лина", "energy": 30, "ore": 10, "gold": 0, "role": "player"},
+    "boris": {"name": "Борис", "energy": 28, "ore": 9, "gold": 0, "role": "player"},
+    "admin": {"name": "Староста", "energy": 30, "ore": 10, "gold": 0, "role": "admin"}
+  },
+  "recipes": {"sword": {"cost": 3, "power": 2}, "axe": {"cost": 6, "power": 4}},
+  "quests": {
+    "pass": {"name": "Перевал", "target": 2, "reward": 7, "cost": 5},
+    "mine": {"name": "Заброшенная шахта", "target": 3, "reward": 15, "cost": 7}
+  },
+  "abilities": {"dash": {"charges": 2, "bonus": 1}, "shield": {"charges": 1, "bonus": 3}}
+}
